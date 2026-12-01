@@ -1,0 +1,4 @@
+/dist/
+/.cache/
+.php-cs-fixer.cache
+.DS_Store

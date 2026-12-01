@@ -1,0 +1,27 @@
+# PHPStan with the extension of OpenCart that types $this->load, $this->config and the loaded models.
+# Run through tools/check.sh: it sets OPENCART_DIR and autoloads that extension with tools/phpstan-bootstrap.php.
+services:
+    -
+        class: \Tools\PHPStan\RegistryPropertyReflectionExtension
+        tags:
+            - phpstan.broker.propertiesClassReflectionExtension
+parameters:
+    level: 8
+    phpVersion: 80000
+    paths:
+        - ../easyweek_booking
+    scanDirectories:
+        - %env.OPENCART_DIR%/upload/system/engine
+        - %env.OPENCART_DIR%/upload/system/library
+        - %env.OPENCART_DIR%/upload/admin/model
+        - %env.OPENCART_DIR%/upload/catalog/model
+    scanFiles:
+        - %env.OPENCART_DIR%/upload/system/helper/general.php
+    ignoreErrors:
+        # The OpenCart extension types models and the user as nullable: they are loaded right before the call.
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method \w+\(\) on (Opencart\\System\\Engine\\Proxy<.+>\|null|Opencart\\System\\Library\\Cart\\User\|null)\.$#'
+    excludePaths:
+        - ../easyweek_booking/system/config/easyweek_booking.php
+    tmpDir: ../.cache/phpstan

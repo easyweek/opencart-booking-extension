@@ -1,0 +1,7 @@
+{% if type == 'button' %}
+  <p class="easyweek-booking-form"><a href="{{ url|e }}" class="{{ link_class }}">{{ text|e }}</a></p>
+{% elseif type == 'page' %}
+  <div class="easyweek-booking-form easyweek-booking-page mb-3"><iframe src="{{ url|e }}" title="{{ title|e }}" style="border: 0; display: block; width: 100%; height: 100vh; height: -webkit-fill-available; height: 100dvh;" frameborder="0" referrerpolicy="origin"></iframe></div>
+{% else %}
+  <div class="easyweek-booking-form easyweek-booking-embed mb-3"><iframe src="{{ url|e }}" title="{{ title|e }}" style="border: 0; max-width: 100%;" frameborder="0" referrerpolicy="origin" width="{{ width }}" height="{{ height }}"></iframe></div>
+{% endif %}

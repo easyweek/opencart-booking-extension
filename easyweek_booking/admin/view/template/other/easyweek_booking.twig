@@ -1,0 +1,99 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-easyweek-booking" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if not has_link %}
+      <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i> {{ text_no_link }}</div>
+    {% endif %}
+    <div class="card mb-3">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-easyweek-booking" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="row mb-3">
+            <label for="input-url" class="col-sm-2 col-form-label">{{ entry_url }}</label>
+            <div class="col-sm-10">
+              <input type="text" inputmode="url" name="other_easyweek_booking_url" value="{{ url|e }}" placeholder="https://booking.easyweek.io/your-company" id="input-url" class="form-control" aria-describedby="help-url"/>
+              <div id="error-url" class="invalid-feedback"></div>
+              <div id="help-url" class="form-text">{{ text_intro }} <a href="https://my.easyweek.io/apps/widget" target="_blank" rel="noopener">{{ text_account }} <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-floating-button" class="col-sm-2 col-form-label">{{ entry_floating_button }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="other_easyweek_booking_floating_button" value="0"/>
+                <input type="checkbox" name="other_easyweek_booking_floating_button" value="1" id="input-floating-button" class="form-check-input"{% if floating_button %} checked{% endif %}/>
+              </div>
+              <div class="form-text">{{ help_floating_button }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-button-text" class="col-sm-2 col-form-label">{{ entry_button_text }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="other_easyweek_booking_button_text" value="{{ button_text|e }}" id="input-button-text" class="form-control"/>
+              <div id="error-button-text" class="invalid-feedback"></div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-show-text" class="col-sm-2 col-form-label">{{ entry_show_text }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="other_easyweek_booking_show_text" value="0"/>
+                <input type="checkbox" name="other_easyweek_booking_show_text" value="1" id="input-show-text" class="form-check-input"{% if show_text %} checked{% endif %}/>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-position" class="col-sm-2 col-form-label">{{ entry_position }}</label>
+            <div class="col-sm-10">
+              <select name="other_easyweek_booking_position" id="input-position" class="form-select">
+                {% for key, name in positions %}
+                  <option value="{{ key }}"{% if key == position %} selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+              </select>
+              <div id="error-position" class="invalid-feedback"></div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-button-background" class="col-sm-2 col-form-label">{{ entry_button_background }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="other_easyweek_booking_button_background" value="{{ button_background|e }}" placeholder="#58B44B" id="input-button-background" class="form-control" aria-describedby="help-button-background"/>
+              <div id="error-button-background" class="invalid-feedback"></div>
+              <div id="help-button-background" class="form-text">{{ help_button_background }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="other_easyweek_booking_status" value="0"/>
+                <input type="checkbox" name="other_easyweek_booking_status" value="1" id="input-status" class="form-check-input"{% if status %} checked{% endif %}/>
+              </div>
+              <div class="form-text">{{ help_status }}</div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-calendar-check"></i> {{ text_form }}</div>
+      <div class="card-body">
+        <p>{{ text_form_module }}</p>
+        <p class="mb-0">{{ text_form_trigger }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

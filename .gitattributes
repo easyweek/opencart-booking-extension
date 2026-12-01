@@ -1,0 +1,6 @@
+# Kept out of the archives that GitHub builds from a tag.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/AGENTS.md export-ignore
+/catalog export-ignore
+/tools export-ignore
