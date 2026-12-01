@@ -8,7 +8,7 @@ Drafts for the extension page on opencart.com (Account › Extensions › Add). 
 | --- | --- |
 | Name | EasyWeek Online Appointment Booking |
 | Package | `dist/easyweek_booking.ocmod.zip`, built by `./build.sh`. The file name must stay `easyweek_booking.ocmod.zip`: the installer of OpenCart takes the extension code from it. `install.json` is at the root of the zip, next to `admin/`, `catalog/` and `system/` |
-| Version | 1.0.0, the `version` of `install.json` |
+| Version | 1.0.1, the `version` of `install.json` |
 | Compatibility | 4.0.2.0, 4.0.2.1, 4.0.2.2, 4.0.2.3, 4.1.0.0, 4.1.0.1, 4.1.0.2, 4.1.0.3, 4.1.0.4. Tested on 4.0.2.3 and 4.1.0.4 |
 | Price | Free |
 | License | GPL-3.0-or-later, the license of OpenCart (to check: the license options of the form) |

@@ -14,9 +14,7 @@
     </div>
   </div>
   <div class="container-fluid">
-    {% if not has_link %}
-      <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i> {{ text_no_link }}</div>
-    {% endif %}
+    <div id="alert-no-link" class="alert alert-info{% if has_link %} d-none{% endif %}"><i class="fa-solid fa-circle-info"></i> {{ text_no_link }}</div>
     <div class="card mb-3">
       <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
       <div class="card-body">
@@ -96,4 +94,12 @@
     </div>
   </div>
 </div>
+<script type="text/javascript"><!--
+// OpenCart saves the form without a page reload, so the notice has to follow the saved link here.
+$(document).on('ajaxSuccess', function (event, xhr, settings) {
+    if (settings.url === $('#form-easyweek-booking').attr('action') && xhr.responseJSON && xhr.responseJSON.success) {
+        $('#alert-no-link').toggleClass('d-none', $('#input-url').val().trim() !== '');
+    }
+});
+//--></script>
 {{ footer }}
