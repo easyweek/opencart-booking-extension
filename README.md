@@ -4,6 +4,7 @@ OpenCart 4 extension that adds [EasyWeek](https://easyweek.io/business) online a
 
 ![The EasyWeek booking form opened on top of a website page](https://userstatic.com/f/34655d89-8c98-4e88-a628-434a0ff1e104.png)
 
+- **OpenCart Marketplace:** [EasyWeek Online Appointment Booking](https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=50988)
 - **Download:** `easyweek_booking.ocmod.zip` from the [releases of this repository](https://github.com/easyweek/opencart-booking-extension/releases), then Extensions › Installer
 - **Widget reference:** [Booking widget for developers](https://support.easyweek.io/hc/en-us/articles/19318693889076)
 - **Other ways to add the widget:** [easyweek/widget-example-integration](https://github.com/easyweek/widget-example-integration)

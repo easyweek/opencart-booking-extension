@@ -1,6 +1,18 @@
 # OpenCart Marketplace listing: EasyWeek Booking
 
-Drafts for the extension page on opencart.com (Account › Extensions › Add). All texts are English. The seller rules and the fields of the upload form could not be read for this draft: opencart.com answers automated requests with a Cloudflare block page. Check the form and the rules in the seller account before the upload, and adjust the lines marked "to check".
+Published 2026-12-01: https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=50988 (extension id 50988, account `easyweek`).
+
+Texts for the extension page on opencart.com (Account › My Extensions › Add Extension, later Edit). All texts are English.
+
+What the form takes (checked in the account on 2026-12-01):
+
+- Description and Documentation are BBCode, not HTML or Markdown: `[b]`, `[i]`, `[list]` with `[*]` items, `[list=1]`, `[url=...]text[/url]`, `[img]`. Convert the texts below before pasting.
+- Category `Modules`, License `Free`, Publish `Yes`.
+- Image 260 x 152 (marketplace thumbnail), Banner 710 x 380 (extension page), any number of additional images. The site converts them to JPEG.
+- Download: the zip plus a name and the compatible versions as checkboxes. The original file name is kept for the download, so upload `easyweek_booking.ocmod.zip` under that name.
+- A free extension is listed at once, without a seller account and without a review step. The seller application (payout details) is only for paid extensions.
+
+Seller rules shown in the account that matter for this listing: a free extension must be usable out of the box and contain no pay-to-use links; no links to a developer's own extension marketplace in the code or on the listing; the code must be open, not encrypted; support is expected as long as the extension is listed. For this reason the published description has no link to the EasyWeek pricing page.
 
 ## What to enter and upload
 
@@ -11,13 +23,13 @@ Drafts for the extension page on opencart.com (Account › Extensions › Add). 
 | Version | 1.0.1, the `version` of `install.json` |
 | Compatibility | 4.0.2.0, 4.0.2.1, 4.0.2.2, 4.0.2.3, 4.1.0.0, 4.1.0.1, 4.1.0.2, 4.1.0.3, 4.1.0.4. Tested on 4.0.2.3 and 4.1.0.4 |
 | Price | Free |
-| License | GPL-3.0-or-later, the license of OpenCart (to check: the license options of the form) |
-| Category | Modules, or the category the form offers for booking and appointments (to check) |
+| License | GPL-3.0-or-later in the repository; the form only asks Free or Paid |
+| Category | Modules |
 | Tags | see below |
 | Demo | none |
 | Documentation | https://github.com/easyweek/opencart-booking-extension#readme |
 | Support | https://support.easyweek.io |
-| Images | Not made yet, see the list below (to check: sizes the form asks for) |
+| Images | Thumbnail 260 x 152, banner 710 x 380, three cards 1600 x 900 and the settings page. Sources: Media library, tags `easyweek, plugins, opencart` |
 
 Screenshots to take:
 
@@ -49,9 +61,9 @@ EasyWeek Online Appointment Booking adds the EasyWeek booking form to your OpenC
 - Works through an OpenCart event: no changes to core files and no OCMOD modifications
 - English and German admin texts included
 
-### Account and pricing
+### Account
 
-To use the extension you need an EasyWeek account. The account is not created during the installation. Create one on the [sign-up page](https://easyweek.io/business/free). Online booking is part of every EasyWeek plan, the free one included. Paid plans are optional: [pricing](https://easyweek.io/business/pricing).
+To use the extension you need an EasyWeek account. The account is not created during the installation. Create one on the [sign-up page](https://easyweek.io/business/free). Online booking is part of every EasyWeek plan, the free one included.
 
 ### Privacy
 
